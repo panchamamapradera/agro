@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancha Mama Pradera - Productos Naturales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde: #4CAF50;
+            --azul: #2196F3;
+            --turquesa: #00BCD4;
+            --fucsia: #E91E63;
+            --amarillo-claro: #FFEB3B;
+            --gris-claro: #f5f5f5;
+            --gris-medio: #757575;
+            --gris-oscuro: #333333;
+            --blanco: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--blanco);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--verde), var(--azul));
+            color: var(--blanco);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            color: var(--amarillo-claro);
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--amarillo-claro);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--gris-claro);
+            border-bottom: 3px solid var(--turquesa);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            color: var(--azul);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--gris-medio);
+        }
+        
+        /* Carrusel */
+        .portfolio-section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--verde);
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--fucsia);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .carousel-item img, .carousel-item video {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--blanco);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--gris-oscuro);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .carousel-btn:hover {
+            background-color: var(--blanco);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carousel-btn.prev {
+            left: 15px;
+        }
+        
+        .carousel-btn.next {
+            right: 15px;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--gris-medio);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .indicator.active {
+            background-color: var(--turquesa);
+        }
+        
+        /* Calculator Section */
+        .calculator-section {
+            padding: 60px 0;
+            background-color: var(--gris-claro);
+        }
+        
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .product-card {
+            background-color: var(--blanco);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-card h3 {
+            color: var(--azul);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--verde);
+            margin: 15px 0;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--turquesa);
+            color: var(--blanco);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--azul);
+        }
+        
+        .quantity-input {
+            width: 70px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid var(--gris-claro);
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .total-section {
+            background-color: var(--blanco);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .total-section h3 {
+            color: var(--fucsia);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .total-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--fucsia);
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .product-summary {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: var(--gris-claro);
+            border-radius: 5px;
+        }
+        
+        .reset-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--verde);
+            color: var(--blanco);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .reset-btn:hover {
+            background-color: #388E3C;
+        }
+        
+        /* Form Section */
+        .form-section {
+            padding: 60px 0;
+        }
+        
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--blanco);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--azul);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--turquesa);
+            outline: none;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--gris-medio);
+            margin-top: 5px;
+        }
+        
+        .char-count.error {
+            color: #f44336;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, var(--azul), var(--turquesa));
+            color: var(--blanco);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--amarillo-claro);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p {
+            margin-bottom: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--gris-medio);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--turquesa);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--gris-medio);
+            color: var(--gris-medio);
+            font-size: 0.9rem;
+        }
+        
+        /* Messages */
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .message.success {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #C8E6C9;
+        }
+        
+        .message.error {
+            background-color: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #FFCDD2;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .carousel-item img, .carousel-item video {
+                height: 300px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf logo-icon"></i>
+                    <h1>Pancha Mama Pradera</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#portfolio">Portafolio</a></li>
+                        <li><a href="#calculator">Calculadora</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Productos Naturales de Calidad</h2>
+            <p>Ofrecemos una selección exclusiva de plantas medicinales, aceites esenciales y chocolates artesanales, cultivados y elaborados con métodos tradicionales y sostenibles.</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <h2 class="section-title">Nuestro Portafolio</h2>
+            <div class="carousel-container">
+                <div class="carousel">
+                    <!-- Las imágenes se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="carousel-indicators">
+                <!-- Los indicadores se generarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <h2 class="section-title">Calculadora de Pedidos</h2>
+            <div class="calculator-container">
+                <!-- Product Cards -->
+                <div class="product-card">
+                    <h3>Planta Medicinal</h3>
+                    <p>Selección de plantas cultivadas orgánicamente con propiedades medicinales y aromáticas.</p>
+                    <div class="product-price">$10.000</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus" data-product="planta">-</button>
+                        <input type="number" id="planta-quantity" class="quantity-input" value="0" min="0" data-price="10000">
+                        <button class="quantity-btn plus" data-product="planta">+</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <h3>Aceite de Romero</h3>
+                    <p>Aceite esencial puro de romero, 30ml. Ideal para masajes y aromaterapia.</p>
+                    <div class="product-price">$18.000</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus" data-product="aceite">-</button>
+                        <input type="number" id="aceite-quantity" class="quantity-input" value="0" min="0" data-price="18000">
+                        <button class="quantity-btn plus" data-product="aceite">+</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <h3>Chocolate Artesanal</h3>
+                    <p>Chocolate artesanal de media libra, elaborado con cacao orgánico y sabores naturales.</p>
+                    <div class="product-price">$38.000</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus" data-product="chocolate">-</button>
+                        <input type="number" id="chocolate-quantity" class="quantity-input" value="0" min="0" data-price="38000">
+                        <button class="quantity-btn plus" data-product="chocolate">+</button>
+                    </div>
+                </div>
+                
+                <!-- Total Section -->
+                <div class="total-section">
+                    <h3>Resumen del Pedido</h3>
+                    <div class="product-summary">
+                        <p id="planta-summary">Plantas: 0 x $10.000 = $0</p>
+                        <p id="aceite-summary">Aceites: 0 x $18.000 = $0</p>
+                        <p id="chocolate-summary">Chocolates: 0 x $38.000 = $0</p>
+                    </div>
+                    <div class="total-display" id="total-display">$0</div>
+                    <p class="char-count">El total se actualiza automáticamente según las cantidades seleccionadas.</p>
+                    <button id="reset-calculator" class="reset-btn">Reiniciar Calculadora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="contact" class="form-section">
+        <div class="container">
+            <h2 class="section-title">Solicitar Información</h2>
+            <div class="form-container">
+                <div id="form-message" class="message"></div>
+                
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nombre completo *</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">País *</label>
+                        <select id="country" class="form-control" required>
+                            <option value="">Seleccione un país</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="Chile">Chile</option>
+                            <option value="Colombia">Colombia</option>
+                            <option value="Ecuador">Ecuador</option>
+                            <option value="España">España</option>
+                            <option value="Estados Unidos">Estados Unidos</option>
+                            <option value="México">México</option>
+                            <option value="Perú">Perú</option>
+                            <option value="Uruguay">Uruguay</option>
+                            <option value="Venezuela">Venezuela</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Número de celular *</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Descripción de la consulta (máx. 200 caracteres) *</label>
+                        <textarea id="description" class="form-control" rows="4" maxlength="200" required></textarea>
+                        <div class="char-count" id="char-count">0/200</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-summary">Resumen del pedido calculado</label>
+                        <textarea id="order-summary" class="form-control" rows="2" readonly></textarea>
+                        <p class="char-count">Este campo se llena automáticamente con el resultado de la calculadora.</p>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-envelope"></i> panchamamapradera@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +57 300 123 4567</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Horarios</h3>
+                    <p>Lunes a Viernes: 9:00 - 18:00</p>
+                    <p>Sábados: 10:00 - 14:00</p>
+                    <p>Domingos: Cerrado</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Pancha Mama Pradera. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos del carrusel CORREGIDOS
+        const carouselImages = [
+            {
+                url: "https://res.cloudinary.com/ddpu3wwzb/image/upload/v1765035074/WhatsApp_Image_2025-12-06_at_10.30.09_AM_czsoxf.jpg",
+                caption: "Plantas medicinales cultivadas orgánicamente"
+            },
+            {
+                url: "https://res.cloudinary.com/ddpu3wwzb/image/upload/v1765035316/WhatsApp_Image_2025-12-06_at_10.30.08_AM_rggmbg.jpg",
+                caption: "Proceso de extracción de aceites esenciales"
+            },
+            {
+                url: "https://res.cloudinary.com/ddpu3wwzb/image/upload/v1765035471/WhatsApp_Image_2025-12-06_at_10.30.09_AM_foxrgy.jpg",
+                caption: "Chocolate artesanal de alta calidad"
+            },
+            {
+                url: "https://res.cloudinary.com/ddpu3wwzb/image/upload/v1765035451/WhatsApp_Image_2025-12-06_at_10.36.20_AM_wyebyd.jpg",
+                caption: "Nuestros productos en presentación para regalo"
+            },
+            {
+                url: "https://res.cloudinary.com/ddpu3wwzb/image/upload/v1765035525/WhatsApp_Image_2025-12-06_at_10.30.08_AM_u7woq2.jpg",
+                caption: "Detalle de plantas aromáticas frescas"
+            },
+            {
+                url: "https://res.cloudinary.com/ddpu3wwzb/video/upload/v1765035610/WhatsApp_Video_2025-12-06_at_10.39.48_AM_lejden.mp4",
+                caption: "Video: Proceso de elaboración artesanal"
+            }
+        ];
+
+        // Variables globales
+        let currentSlide = 0;
+        let carouselInterval;
+
+        // Inicializar carrusel
+        function initCarousel() {
+            const carousel = document.querySelector('.carousel');
+            const indicators = document.querySelector('.carousel-indicators');
+            
+            // Limpiar contenido existente
+            carousel.innerHTML = '';
+            indicators.innerHTML = '';
+            
+            // Crear elementos del carrusel
+            carouselImages.forEach((item, index) => {
+                // Crear elemento del carrusel
+                const carouselItem = document.createElement('div');
+                carouselItem.className = 'carousel-item';
+                
+                // Determinar si es imagen o video
+                if (item.url.includes('.mp4')) {
+                    const video = document.createElement('video');
+                    video.src = item.url;
+                    video.controls = true;
+                    video.autoplay = false;
+                    video.muted = true;
+                    video.playsInline = true;
+                    carouselItem.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = item.url;
+                    img.alt = `Imagen ${index + 1} del portafolio`;
+                    img.loading = "lazy";
+                    carouselItem.appendChild(img);
+                }
+                
+                // Agregar caption
+                const caption = document.createElement('div');
+                caption.className = 'carousel-caption';
+                caption.textContent = item.caption;
+                carouselItem.appendChild(caption);
+                
+                carousel.appendChild(carouselItem);
+                
+                // Crear indicadores
+                const indicator = document.createElement('div');
+                indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                indicator.dataset.index = index;
+                indicator.addEventListener('click', () => goToSlide(index));
+                indicators.appendChild(indicator);
+            });
+            
+            // Iniciar carrusel automático
+            startCarousel();
+        }
+
+        // Navegación del carrusel
+        function goToSlide(slideIndex) {
+            const carousel = document.querySelector('.carousel');
+            const indicators = document.querySelectorAll('.indicator');
+            const totalSlides = carouselImages.length;
+            
+            // Ajustar índice si está fuera de rango
+            if (slideIndex >= totalSlides) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = totalSlides - 1;
+            
+            // Actualizar slide actual
+            currentSlide = slideIndex;
+            
+            // Mover carrusel
+            carousel.style.transform = `translateX(-${slideIndex * 100}%)`;
+            
+            // Actualizar indicadores
+            indicators.forEach((indicator, index) => {
+                if (index === slideIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+            
+            // Reiniciar intervalo
+            restartCarousel();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        function startCarousel() {
+            carouselInterval = setInterval(nextSlide, 5000);
+        }
+
+        function restartCarousel() {
+            clearInterval(carouselInterval);
+            startCarousel();
+        }
+
+        // Calculadora de productos
+        function initCalculator() {
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+            const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+            const resetButton = document.getElementById('reset-calculator');
+            
+            // Actualizar cálculo
+            function updateCalculation() {
+                const plantaQty = parseInt(document.getElementById('planta-quantity').value) || 0;
+                const aceiteQty = parseInt(document.getElementById('aceite-quantity').value) || 0;
+                const chocolateQty = parseInt(document.getElementById('chocolate-quantity').value) || 0;
+                
+                const plantaPrice = 10000;
+                const aceitePrice = 18000;
+                const chocolatePrice = 38000;
+                
+                const plantaTotal = plantaQty * plantaPrice;
+                const aceiteTotal = aceiteQty * aceitePrice;
+                const chocolateTotal = chocolateQty * chocolatePrice;
+                const total = plantaTotal + aceiteTotal + chocolateTotal;
+                
+                // Actualizar resúmenes
+                document.getElementById('planta-summary').textContent = `Plantas: ${plantaQty} x $${plantaPrice.toLocaleString()} = $${plantaTotal.toLocaleString()}`;
+                document.getElementById('aceite-summary').textContent = `Aceites: ${aceiteQty} x $${aceitePrice.toLocaleString()} = $${aceiteTotal.toLocaleString()}`;
+                document.getElementById('chocolate-summary').textContent = `Chocolates: ${chocolateQty} x $${chocolatePrice.toLocaleString()} = $${chocolateTotal.toLocaleString()}`;
+                
+                // Actualizar total
+                document.getElementById('total-display').textContent = `$${total.toLocaleString()}`;
+                
+                // Actualizar resumen en formulario
+                const orderSummary = document.getElementById('order-summary');
+                orderSummary.value = `Plantas: ${plantaQty}, Aceites: ${aceiteQty}, Chocolates: ${chocolateQty}. Total: $${total.toLocaleString()}`;
+            }
+            
+            // Event listeners para botones de cantidad
+            plusButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const product = button.dataset.product;
+                    const input = document.getElementById(`${product}-quantity`);
+                    input.value = parseInt(input.value) + 1;
+                    updateCalculation();
+                });
+            });
+            
+            minusButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const product = button.dataset.product;
+                    const input = document.getElementById(`${product}-quantity`);
+                    const currentValue = parseInt(input.value);
+                    if (currentValue > 0) {
+                        input.value = currentValue - 1;
+                        updateCalculation();
+                    }
+                });
+            });
+            
+            // Event listeners para inputs directos
+            quantityInputs.forEach(input => {
+                input.addEventListener('change', updateCalculation);
+                input.addEventListener('input', updateCalculation);
+            });
+            
+            // Botón de reinicio
+            resetButton.addEventListener('click', () => {
+                quantityInputs.forEach(input => {
+                    input.value = 0;
+                });
+                updateCalculation();
+            });
+            
+            // Inicializar cálculo
+            updateCalculation();
+        }
+
+        // Manejo del formulario
+        function initForm() {
+            const form = document.getElementById('contact-form');
+            const description = document.getElementById('description');
+            const charCount = document.getElementById('char-count');
+            const formMessage = document.getElementById('form-message');
+            
+            // Contador de caracteres
+            description.addEventListener('input', () => {
+                const length = description.value.length;
+                charCount.textContent = `${length}/200`;
+                
+                if (length > 200) {
+                    charCount.classList.add('error');
+                } else {
+                    charCount.classList.remove('error');
+                }
+            });
+            
+            // Envío del formulario
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Validación básica
+                const name = document.getElementById('name').value.trim();
+                const country = document.getElementById('country').value;
+                const phone = document.getElementById('phone').value.trim();
+                const desc = description.value.trim();
+                const orderSummary = document.getElementById('order-summary').value;
+                
+                if (!name || !country || !phone || !desc) {
+                    showMessage('Por favor, complete todos los campos obligatorios.', 'error');
+                    return;
+                }
+                
+                if (desc.length > 200) {
+                    showMessage('La descripción no puede exceder los 200 caracteres.', 'error');
+                    return;
+                }
+                
+                // Simular envío (en un caso real, aquí iría la conexión con el servidor de correo)
+                showMessage('Su solicitud ha sido enviada correctamente. Nos pondremos en contacto pronto.', 'success');
+                
+                // Aquí normalmente se enviaría el correo usando las credenciales proporcionadas
+                // Email: panchamamapradera@gmail.com
+                // Contraseña de aplicación CORREGIDA: rpwf zoey rxpu divm
+                // Por razones de seguridad, esta funcionalidad requiere backend
+                
+                // Resetear formulario después de 3 segundos
+                setTimeout(() => {
+                    form.reset();
+                    charCount.textContent = '0/200';
+                    charCount.classList.remove('error');
+                    formMessage.style.display = 'none';
+                }, 3000);
+            });
+            
+            function showMessage(text, type) {
+                formMessage.textContent = text;
+                formMessage.className = `message ${type}`;
+                formMessage.style.display = 'block';
+                
+                // Desplazarse al mensaje
+                formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Inicialización cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar componentes
+            initCarousel();
+            initCalculator();
+            initForm();
+            
+            // Event listeners para botones del carrusel
+            document.querySelector('.carousel-btn.prev').addEventListener('click', prevSlide);
+            document.querySelector('.carousel-btn.next').addEventListener('click', nextSlide);
+            
+            // Pausar carrusel al pasar el mouse
+            const carouselContainer = document.querySelector('.carousel-container');
+            carouselContainer.addEventListener('mouseenter', () => {
+                clearInterval(carouselInterval);
+            });
+            
+            carouselContainer.addEventListener('mouseleave', () => {
+                startCarousel();
+            });
+            
+            // Smooth scrolling para enlaces de navegación
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
